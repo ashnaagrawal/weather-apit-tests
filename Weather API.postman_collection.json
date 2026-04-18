@@ -1,0 +1,74 @@
+{
+  "info": {
+    "_postman_id": "11b3addf-0495-4e89-8c15-989253e794ef",
+    "name": "Weather API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "13212596"
+  },
+  "item": [
+    {
+      "name": "Weather api test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Validate Latitude and Longitude\", function(){\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.coor.lat).to.eql(5.1.51);\r",
+              "    pm.expect(jsonData.coor.lon).to.eql(-0.13);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function(){\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"City name is London\", function(){\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.name).to.eql(\"London\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Weather description exists\", function(){\r",
+              "    let jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.weather[0].description).to.not.be.empty;\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://samples.openweathermap.org/data/2.5/weather?q=London,uk&appid=b6 907d289e10d714a6e88b30761fae22",
+          "protocol": "https",
+          "host": [
+            "samples",
+            "openweathermap",
+            "org"
+          ],
+          "path": [
+            "data",
+            "2.5",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "London,uk"
+            },
+            {
+              "key": "appid",
+              "value": "b6 907d289e10d714a6e88b30761fae22"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
